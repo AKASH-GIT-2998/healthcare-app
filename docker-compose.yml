@@ -1,0 +1,38 @@
+version: "3.9"
+
+services:
+
+  frontend:
+    image: nginx:alpine
+    container_name: healthcare-frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+    depends_on:
+      - backend
+    restart: always
+    networks:
+      - healthcare-net
+
+  backend:
+    image: python:3.11-alpine
+    container_name: healthcare-backend
+    command: sh -c "python3 -m http.server 5000"
+    ports:
+      - "5000:5000"
+    restart: always
+    networks:
+      - healthcare-net
+
+  database:
+    image: alpine:latest
+    container_name: healthcare-database
+    command: sh -c "echo 'DB placeholder running' && tail -f /dev/null"
+    restart: always
+    networks:
+      - healthcare-net
+
+networks:
+  healthcare-net:
+    driver: bridge

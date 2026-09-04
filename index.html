@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Healthcare Appointment System v2 !!!</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f0f4f8;
+               display: flex; justify-content: center;
+               align-items: center; min-height: 100vh; margin: 0; }
+        .card { background: white; padding: 40px; border-radius: 12px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                text-align: center; max-width: 600px; width: 90%; }
+        h1 { color: #2c7be5; }
+        p  { color: #6c757d; }
+        .grid { display: grid; grid-template-columns: repeat(3,1fr);
+                gap: 16px; margin-top: 24px; }
+        .box { background: #e8f5e9; border: 1px solid #a5d6a7;
+               border-radius: 8px; padding: 20px; }
+        .box h3 { color: #2e7d32; font-size: 14px; margin: 0 0 8px; }
+        .dot { width: 12px; height: 12px; background: #4caf50;
+               border-radius: 50%; margin: 0 auto 8px; }
+        .box p { color: #388e3c; font-size: 12px; margin: 0; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Healthcare Appointment System</h1>
+        <p>Deployed via Docker Compose on AWS</p>
+        <div class="grid">
+            <div class="box"><h3>Frontend</h3><div class="dot"></div><p>Running</p></div>
+            <div class="box"><h3>Backend</h3><div class="dot"></div><p>Running</p></div>
+            <div class="box"><h3>Database</h3><div class="dot"></div><p>Running</p></div>
+        </div>
+    </div>
+</body>
+</html>
